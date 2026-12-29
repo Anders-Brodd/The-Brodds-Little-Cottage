@@ -4,4 +4,6 @@
 $w.onReady(function () {
     $w('#map').hide();
     $w('#locationInfo').hide();
+    $w('#locationDetails').hide();
+    $w('#address').hide();
 });
