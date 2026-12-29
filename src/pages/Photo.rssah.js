@@ -1,10 +1,8 @@
 // API Reference: https://www.wix.com/velo/reference/api-overview/introduction
 // “Hello, World!” Example: https://learn-code.wix.com/en/article/hello-world
 
-$w.onReady(function () {
-    // Write your JavaScript here
+import { showClosureNotice } from 'public/siteClosure';
 
-    // To select an element by ID use: $w('#elementID')
-
-    // Click 'Preview' to run your code
+$w.onReady(async function () {
+    await showClosureNotice($w('Text'), $w('Button'), /^photo(?:s)?$/i);
 });

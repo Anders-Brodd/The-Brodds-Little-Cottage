@@ -29,6 +29,8 @@ Once your repo is set up, you can write code in it as you would in any other non
 
 Learn more about [this repo's file structure](https://support.wix.com/en/article/velo-understanding-your-sites-github-repository-beta).
 
+The page layout and visual elements are stored by Wix, not in this repository. Velo code can update or delete existing elements while a page loads, but it cannot add a new visual banner or permanently remove editor-authored content. The closure code therefore reuses existing page headings and removes matching booking/contact elements from the rendered page.
+
 ## Test your code with the Local Editor
 The Local Editor allows you test changes made to your site in real time. The code in your local IDE is synced with the Local Editor, so you can test your changes before committing them to your repo. You can also change the site design in the Local Editor and sync it with your IDE.
 

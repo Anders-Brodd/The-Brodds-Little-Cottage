@@ -1,8 +1,5 @@
-$w.onReady(function () {
-    $w('#comp-lgmb11ms').hide();
-    $w('#comp-kdfmu3oa').hide();
-    $w('#bookingForm').hide();
-    $w('#bookingButton').hide();
-    $w('#bookingCalendar').hide();
-    $w('#availability').hide();
+import { showClosureNotice } from 'public/siteClosure';
+
+$w.onReady(async function () {
+    await showClosureNotice($w('Text'), $w('Button'), /book now/i);
 });

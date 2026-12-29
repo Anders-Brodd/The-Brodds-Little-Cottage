@@ -1,7 +1,9 @@
-$w.onReady(function () {
-    $w('#bookingControls').hide();
-    $w('#datePicker1').hide();
-    $w('#datePicker2').hide();
-    $w('#button1').hide();
-    $w('#button2').hide();
+import { showClosureNotice } from 'public/siteClosure';
+
+$w.onReady(async function () {
+    await showClosureNotice($w('Text'), $w('Button'), /not in use/i, true);
+    await Promise.all([
+        ...$w('Table').map((table) => table.delete()),
+        ...$w('DatePicker').map((datePicker) => datePicker.delete())
+    ]);
 });
