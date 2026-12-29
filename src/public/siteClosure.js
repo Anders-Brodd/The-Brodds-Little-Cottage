@@ -52,18 +52,22 @@ export async function showClosureNotice(textElements, buttons, headingPattern, h
     await Promise.all(deletions);
 }
 
-export function removeBookingMenuItems(menus) {
-    const removeItems = (items) => items
-        .filter((item) => !bookingOrContactButton.test(item.label || '') && !/\/book-now(?:\/|$)/i.test(item.link || ''))
+export function updateClosureMenuItems(menus) {
+    const updateItems = (items) => items
+        .filter((item) => !/\bcontact\b|\bemail\b|\bcall\b/i.test(item.label || ''))
         .map((item) => {
-            const filteredItem = Object.assign({}, item);
-            if (item.menuItems) {
-                filteredItem.menuItems = removeItems(item.menuItems);
+            const updatedItem = Object.assign({}, item);
+            if (bookingOrContactButton.test(item.label || '') || /\/book-now(?:\/|$)/i.test(item.link || '')) {
+                updatedItem.label = 'Closed for 2027';
+                updatedItem.link = '/book-now';
             }
-            return filteredItem;
+            if (item.menuItems) {
+                updatedItem.menuItems = updateItems(item.menuItems);
+            }
+            return updatedItem;
         });
 
     menus.forEach((menu) => {
-        menu.menuItems = removeItems(menu.menuItems);
+        menu.menuItems = updateItems(menu.menuItems);
     });
 }

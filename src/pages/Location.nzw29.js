@@ -4,5 +4,5 @@
 import { showClosureNotice } from 'public/siteClosure';
 
 $w.onReady(async function () {
-    await showClosureNotice($w('Text'), $w('Button'), /^location$/i);
+    await showClosureNotice($w('Text'), $w('Button'), /location|2182|seaquist/i);
 });
